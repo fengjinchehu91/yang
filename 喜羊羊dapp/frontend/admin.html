@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>喜羊羊 · SuperX 运营管理控制台 (Admin Console)</title>
+  <style>
+    :root {
+      --g9: #062e20;
+      --g8: #0a3f2c;
+      --g7: #0d5138;
+      --g6: #116445;
+      --g1: #e6f1ea;
+      --gold2: #f7d27a;
+      --gold: #e7b54a;
+      --gold-d: #b9852a;
+      --gold-ink: #92620f;
+      --gold-btn-ink: #3b2a06;
+      --cream: #fbf7ef;
+      --cream2: #f3ecdf;
+      --card: #fffdf8;
+      --line: #e7dfcf;
+      --line-strong: #d8ccb4;
+      --ink: #1d2a23;
+      --sub: #5a6760;
+      --danger: #b8442f;
+      --shadow-card: 0 2px 12px rgba(60, 45, 10, 0.06);
+      --shadow-emerald: 0 10px 26px rgba(6, 46, 32, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 20px 18px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+
+    /* 顶部深祖母绿横幅 */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, var(--g7) 0%, var(--g9) 100%);
+      border: 1px solid rgba(247, 210, 122, 0.36);
+      box-shadow: var(--shadow-emerald);
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--g9);
+      border: 2.5px solid var(--gold2);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+      flex-shrink: 0;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: #cfe3d6;
+      font-weight: 600;
+    }
+
+    /* 按钮体系（与手机端完全一致） */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1.5px solid rgba(247, 210, 122, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold2);
+      padding: 10px 16px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold2) 0%, var(--gold) 100%);
+      color: var(--gold-btn-ink);
+      border: none;
+      box-shadow: 0 3px 0 var(--gold-d);
+      font-size: 15.5px;
+      font-weight: 900;
+    }
+    .btn-emerald {
+      background: linear-gradient(180deg, var(--g6) 0%, var(--g8) 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(10, 63, 44, 0.22);
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .header .btn-emerald {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: none;
+    }
+    .header .btn-emerald:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--g8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-live {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--g1);
+      border: 1px solid #b5d8c4;
+      color: var(--g7);
+    }
+
+    /* KPI 卡片 */
+    .kpi {
+      padding: 16px 18px;
+    }
+    .kpi span {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+    .kpi strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* 表单 */
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--line-strong);
+      color: var(--ink);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--g6);
+      box-shadow: 0 0 0 3px rgba(17, 100, 69, 0.12);
+    }
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .row-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+
+    /* 表格 */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: var(--g1);
+      color: var(--g8);
+      font-weight: 800;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    td input {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--line-strong);
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    td input:focus {
+      border-color: var(--g6);
+      box-shadow: 0 0 0 3px rgba(17, 100, 69, 0.12);
+    }
+
+    /* 登录门禁页（参考站奶油白居中大卡） */
+    .auth-box {
+      max-width: 440px;
+      margin: 72px auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 12px 36px rgba(60, 45, 10, 0.08);
+      text-align: center;
+    }
+    .auth-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--g9);
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(6, 46, 32, 0.16);
+      margin-bottom: 14px;
+    }
+    .auth-box h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--g8);
+    }
+    .auth-box p {
+      font-size: 14px;
+      color: var(--sub);
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+    .auth-box .field {
+      text-align: left;
+    }
+    .auth-back {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--g6);
+      text-decoration: none;
+    }
+
+    /* 日志区 */
+    .log-title {
+      font-size: 14.5px;
+      color: var(--g8);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .log-box {
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--cream2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .log-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .log-row:last-child { border-bottom: none; }
+    .log-time {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 46, 32, 0.96);
+      border: 1px solid rgba(247, 210, 122, 0.55);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 28px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+      .row-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <!-- 管理员钱包签名鉴权门禁 -->
+  <div class="auth-box" id="authBox">
+    <img class="auth-avatar" src="/assets/sheep_hero.jpg" alt="喜羊羊" />
+    <h2>喜羊羊 · 运营管理控制台</h2>
+    <p>仅限白名单管理员钱包通过链下签名登录，无需消耗 Gas；非授权钱包将直接拒绝访问。</p>
+    <div id="authStatusBox" style="background:var(--g1);border:1px solid #c5dfd0;border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--g8);font-weight:700;margin-bottom:18px;text-align:left;line-height:1.55">
+      正在检查服务端白名单状态…
+    </div>
+    <button class="btn btn-emerald" id="btnWalletLogin" style="width:100%;min-height:52px;font-size:16.5px">连接管理员钱包并签名登录</button>
+    <button class="btn btn-gold" id="btnLocalPreview" style="width:100%;min-height:46px;font-size:15px;margin-top:10px;display:none">进入本机临时预览模式</button>
+    <div class="field-hint" style="margin-top:12px">支持 TokenPocket / MetaMask / OKX / Binance Web3 钱包</div>
+    <div>
+      <a class="auth-back" href="/">← 返回手机端 DApp</a>
+    </div>
+  </div>
+
+  <!-- 管理端主界面 -->
+  <div class="wrap" id="adminMain" style="display:none">
+    <div class="header">
+      <div class="header-brand">
+        <img class="header-avatar" src="/assets/sheep_hero.jpg" alt="喜羊羊" />
+        <div>
+          <h1>喜羊羊 · SuperX 运营管理控制台</h1>
+          <p id="adminWhoami">实时风控水位大盘 · 全参数热更新 · 链上合约与钱包对接</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-emerald" id="btnRunComputeSettle">手动触发算力 24h 滚释</button>
+        <button class="btn btn-emerald" id="btnRunLPSettle">手动触发 LP 50% 滚存</button>
+        <button class="btn btn-emerald" id="btnRunRankPoolSettle">手动触发 8% 龙虎榜开奖</button>
+        <a class="btn btn-gold" href="/">打开手机端 DApp ↗</a>
+        <button class="btn" id="btnLogout" style="border-color:rgba(255,255,255,0.38);color:#fff">退出登录</button>
+      </div>
+    </div>
+
+    <!-- 实时风控大盘 -->
+    <div class="grid-4" id="kpiGrid"></div>
+
+    <div class="grid-2">
+      <!-- 1. 算力模型参数热调控 -->
+      <div class="card">
+        <h2><span>算力 3 倍模型参数调控</span><span class="badge-live">热生效</span></h2>
+        <div class="row-2">
+          <div class="field"><label>最低起投 (USDT)</label><input type="number" id="fMinDeposit" /></div>
+          <div class="field"><label>推广解锁门槛 (USDT)</label><input type="number" id="fPromoUnlock" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>最低起领额 (USDT)</label><input type="number" id="fMinClaim" /></div>
+          <div class="field"><label>出局倍数 (默认 3.0)</label><input type="number" step="0.1" id="fOutMult" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>纯静态日化 (默认 0.01 = 1%)</label><input type="number" step="0.001" id="fDailyRate" /></div>
+          <div class="field"><label>动态总封顶比例 (默认 0.30)</label><input type="number" step="0.01" id="fDynCap" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>每日全网算力入金限额 (USDT，0=不限)</label><input type="number" id="fCmpGlobalLimit" min="0" /></div>
+          <div class="field"><label>单地址每日算力限额 (USDT，0=不限)</label><input type="number" id="fCmpUserLimit" min="0" /></div>
+        </div>
+        <div class="field-hint" id="cmpLimitTodayInfo" style="margin:-6px 0 12px">今日全网算力已入金：$0</div>
+        <div class="field"><label>算力释放间隔 (小时，默认 24)</label><input type="number" id="fReleaseHours" /></div>
+        <div class="field">
+          <label>入场 100% 资金拆分（单位 bps，5 项总和必须 = 10000）</label>
+          <div class="row-5">
+            <input type="number" id="bpsBurn" title="60% 销毁" />
+            <input type="number" id="bpsTreasury" title="20% 国库" />
+            <input type="number" id="bpsLP" title="8% LP池" />
+            <input type="number" id="bpsTeam" title="8% 团队" />
+            <input type="number" id="bpsRef" title="4% 直推" />
+          </div>
+          <div class="field-hint">顺序：买币销毁(6000) / 国库(2000) / LP池(800) / 团队(800) / 直推(400)</div>
+        </div>
+        <button class="btn btn-gold" id="btnSaveCompute" style="width:100%">保存算力参数</button>
+      </div>
+
+      <!-- 2. LP 滚存与龙虎榜参数调控 -->
+      <div class="card">
+        <h2><span>LP 滚存 & 龙虎榜参数调控</span><span class="badge-live">热生效</span></h2>
+        <div class="row-2">
+          <div class="field"><label>LP 最低起投 (USDT，默认 200)</label><input type="number" id="fLPMinDeposit" min="0" /></div>
+          <div class="field"><label>LP 满时长生效 (小时，默认 24)</label><input type="number" id="fLPHours" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>每日滚存发放比例 (默认 0.50)</label><input type="number" step="0.05" id="fLPRatio" /></div>
+          <div class="field"><label>LP 直推比例 (默认 0.10)</label><input type="number" step="0.01" id="fLPRef" /></div>
+        </div>
+        <div class="field"><label>每日结算时刻 (UTC+8 整点)</label><input type="number" id="fLPSettleHour" /></div>
+        <div class="row-2">
+          <div class="field"><label>每日全网 LP 入金限额 (USDT，0=不限)</label><input type="number" id="fLPGlobalLimit" min="0" /></div>
+          <div class="field"><label>单地址每日 LP 限额 (USDT，0=不限)</label><input type="number" id="fLPUserLimit" min="0" /></div>
+        </div>
+        <div class="field-hint" id="lpLimitTodayInfo" style="margin:-6px 0 12px">今日全网 LP 已入金：$0</div>
+        <div class="field">
+          <label>LP 分红排除名单（每行一个地址：初始底池 / 黑洞 / 合约）</label>
+          <textarea id="fLPExcluded" rows="3"></textarea>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>龙虎榜显示条数 (默认 50)</label><input type="number" id="fLBTop" /></div>
+          <div class="field"><label>喜羊羊参考币价 (USDT，演示用)</label><input type="number" step="0.0001" id="fMarketPrice" /></div>
+        </div>
+        <div class="field">
+          <label>龙虎榜排除地址（默认排除官方创世根地址）</label>
+          <textarea id="fLBExcluded" rows="2"></textarea>
+        </div>
+
+        <!-- 8% 荣耀冲榜奖池全参数热调控 -->
+        <div style="background:var(--g1);border:1px solid #c5dfd0;border-radius:14px;padding:13px;margin:12px 0">
+          <div style="font-size:14.5px;font-weight:900;color:var(--g8);margin-bottom:10px">🏆 入金 8% 荣耀冲榜奖池参数（实时热调控）</div>
+          <div class="row-2">
+            <div class="field">
+              <label>冲刺开奖周期</label>
+              <select id="fRankPeriod">
+                <option value="DAILY">每日冲刺（每天 24:00 开奖）</option>
+                <option value="WEEKLY">每周争霸（每周日 24:00 开奖）</option>
+              </select>
+            </div>
+            <div class="field"><label>每期瓜分奖池比例（默认 0.50 = 50%）</label><input type="number" step="0.05" min="0.05" max="1" id="fRankDistRatio" /></div>
+          </div>
+          <div class="field"><label>最低上榜当期新增业绩门槛 (USDT，0=不限)</label><input type="number" min="0" id="fRankMinQualify" /></div>
+          <div class="field" style="margin-bottom:4px">
+            <label>获奖名次梯度比例（英文逗号分隔，填几个数即前几名，总和必须 = 100）</label>
+            <input type="text" id="fRankShares" placeholder="30,20,15,7.5,7.5,4,4,4,4,4" />
+            <div class="field-hint" id="rankPoolLiveHint">当前 8% 奖池总额：$0</div>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" id="btnSaveLP" style="width:100%">保存 LP 与龙虎榜奖池参数</button>
+      </div>
+    </div>
+
+    <!-- 3. V1~V6 等级阈值、极差与按档平级表 -->
+    <div class="card" style="margin-bottom:18px">
+      <h2><span>V1 ~ V6 小区有效业绩门槛、极差与按档平分平级调控</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>等级</th><th>小区有效业绩门槛 (USDT)</th><th>极差比例 (如 0.04 = 4%)</th><th>平级均分比例 (如 0.02 = 2%)</th></tr>
+          </thead>
+          <tbody id="levelsTbody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-emerald" id="btnSaveLevels" style="margin-top:14px">保存 V1~V6 等级配置</button>
+    </div>
+
+    <!-- 4. 链上合约、协议收款钱包与外链配置 -->
+    <div class="grid-2">
+      <div class="card">
+        <h2><span>代币合约对接 & 协议钱包配置</span></h2>
+        <div class="field"><label>「喜羊羊」代币合约地址</label><input type="text" id="cRewardToken" placeholder="填入 0x..." /></div>
+        <div class="field"><label>PancakeSwap V2 (喜羊羊/WBNB) Pair 地址</label><input type="text" id="cLPPair" placeholder="0x..." /></div>
+        <div class="field"><label>SuperXComputeProtocol 算力主合约</label><input type="text" id="cProtocol" placeholder="0x..." /></div>
+        <div class="field"><label>SuperXRewardVault 金库合约</label><input type="text" id="cVault" placeholder="0x..." /></div>
+        <div class="field"><label>SuperXLPRouter 一键加拆 LP 路由</label><input type="text" id="cLPRouter" placeholder="0x..." /></div>
+
+        <div style="border-top:1px dashed var(--line-strong);margin:14px 0 12px;padding-top:12px">
+          <div style="font-size:14px;font-weight:900;color:var(--g8);margin-bottom:10px">协议运营收款与矿池钱包</div>
+          <div class="field"><label>自有喜羊羊矿池钱包 (REWARD_MINE_WALLET)</label><input type="text" id="cMineWallet" placeholder="0x..." /></div>
+          <div class="field"><label>20% 国库收款钱包 (TREASURY_WALLET)</label><input type="text" id="cTreasuryWallet" placeholder="0x..." /></div>
+          <div class="field"><label>8% 团队/龙虎榜奖池钱包 (TEAM_POOL_WALLET)</label><input type="text" id="cTeamPoolWallet" placeholder="0x..." /></div>
+          <div class="field"><label>4% 直推回流钱包 (REFERRAL_FALLBACK_WALLET)</label><input type="text" id="cRefFallbackWallet" placeholder="0x..." /></div>
+          <div class="field"><label>创世根推荐人地址 (ROOT_ACCOUNT)</label><input type="text" id="cRootAccount" placeholder="0x..." /></div>
+        </div>
+        <button class="btn btn-gold" id="btnSaveContracts" style="width:100%;margin-bottom:16px">保存合约与收款钱包地址</button>
+
+        <!-- 自有矿池钱包一键授权模块（方式 B） -->
+        <div style="background:var(--g1);border:1px solid #c5dfd0;border-radius:16px;padding:15px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+            <strong style="font-size:15px;color:var(--g8)">自有矿池钱包 · 一键授权喜羊羊额度</strong>
+            <button class="btn" id="btnRefreshAllowance" style="min-height:34px;padding:4px 12px;font-size:12.5px;border-color:#b5d8c4;color:var(--g7);background:#fff">刷新链上额度</button>
+          </div>
+          <div id="mineAllowanceStatus" style="font-size:13.5px;color:var(--ink);line-height:1.65;margin-bottom:12px">
+            请先保存上方「喜羊羊代币地址」与「金库合约地址」，然后用矿池钱包连接授权。
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px" id="approvePresets">
+            <button type="button" class="btn" data-approve="1000000" style="min-height:36px;padding:4px;font-size:13px;background:#fff;color:var(--g8);border-color:var(--line-strong)">100万</button>
+            <button type="button" class="btn" data-approve="5000000" style="min-height:36px;padding:4px;font-size:13px;background:#fff;color:var(--g8);border-color:var(--line-strong)">500万</button>
+            <button type="button" class="btn" data-approve="10000000" style="min-height:36px;padding:4px;font-size:13px;background:#fff;color:var(--g8);border-color:var(--line-strong)">1,000万</button>
+            <button type="button" class="btn" data-approve="50000000" style="min-height:36px;padding:4px;font-size:13px;background:#fff;color:var(--g8);border-color:var(--line-strong)">5,000万</button>
+          </div>
+          <div class="field" style="margin-bottom:10px">
+            <label>授权给金库合约的数量（直接填整数，自动按 18 位精度换算）</label>
+            <input type="number" id="inputApproveTokens" value="5000000" min="0" step="1000" placeholder="例如输入 5000000 代表 500 万枚" />
+          </div>
+          <div class="row-2">
+            <button class="btn btn-emerald" id="btnApproveMine" style="width:100%">一键授权给金库合约</button>
+            <button class="btn" id="btnRevokeMine" style="width:100%;background:#fff5f5;border-color:#e5a9a0;color:var(--danger)">一键清零授权 (止损)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>生态外链 & 结算日志审计</span></h2>
+        <div class="row-2">
+          <div class="field"><label>BscScan 查验链接</label><input type="text" id="lBscscan" /></div>
+          <div class="field"><label>PancakeSwap 买币链接</label><input type="text" id="lPancake" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Telegram 社群</label><input type="text" id="lTelegram" /></div>
+          <div class="field"><label>X (Twitter)</label><input type="text" id="lTwitter" /></div>
+        </div>
+        <button class="btn btn-gold" id="btnSaveLinks" style="width:100%;margin-bottom:16px">保存生态外链</button>
+
+        <div class="log-title">🏆 最近 8% 龙虎榜开奖获奖清单（审核发放）</div>
+        <div id="rankRewardLogs" class="log-box" style="margin-bottom:14px"></div>
+
+        <div class="log-title">最近结算批次日志</div>
+        <div id="settleLogs" class="log-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

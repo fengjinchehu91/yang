@@ -1,0 +1,19 @@
+{
+  "name": "superx-xiyangyang-contracts",
+  "version": "1.0.0",
+  "description": "SuperX AI · 喜羊羊 BSC 算力出海 DApp 业务智能合约套件（兼容蝴蝶平台 2% 税币）",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network bscTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network bscMainnet"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.18"
+  }
+}

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SuperX AI · 喜羊羊 | 新加坡全球算力出海协议</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部深祖母绿金融导航栏 -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark">
+          <img src="/assets/sheep_hero.jpg" alt="喜羊羊" />
+        </div>
+        <div class="brand-title">
+          <strong>喜羊羊 · SuperX</strong>
+          <span data-i18n="brandSub">SINGAPORE COMPUTE</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="lang-btn" id="btnLang">简</button>
+        <div class="bsc-pill"><span class="bsc-dot"></span>BSC</div>
+        <button class="wallet-btn num" id="btnWallet">连接钱包</button>
+      </div>
+    </header>
+
+    <!-- ==================== 首屏推荐人绑定门控页（未绑定推荐人时直接显示） ==================== -->
+    <section class="bind-gate" id="bindGateView">
+      <div class="bind-gate-card">
+        <img class="bind-gate-avatar" src="/assets/sheep_hero.jpg" alt="喜羊羊" />
+        <h2 data-i18n="bindGateTitle">绑定推荐人</h2>
+        <p class="bind-gate-sub" data-i18n="bindGateSub">绑定推荐关系后即可进入 喜羊羊 · SuperX 算力协议</p>
+
+        <div class="bind-ref-box">
+          <label for="bindGateInput" data-i18n="bindGateLabel">推荐人钱包地址（必填，绑定后方可入金与加 LP）</label>
+          <input type="text" id="bindGateInput" class="mono" placeholder="请输入 0x 开头的邀请人钱包地址" />
+        </div>
+
+        <button class="btn-emerald" id="btnBindGateConfirm" data-i18n="bindGateBtn">确认绑定推荐人并进入</button>
+        <p class="bind-gate-note" data-i18n="bindGateNote">
+          • 必须先完成推荐人关系绑定，才可参与算力 3x 入金与 USDT 一键组 LP。<br />
+          • 推荐关系写入链上后永久生效不可修改；若通过好友邀请链接打开，系统已自动填入上级地址。
+        </p>
+      </div>
+    </section>
+
+    <main class="main-content" id="mainAppView">
+      <!-- ==================== TAB 1: 首页总览 ==================== -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="card hero-card" style="min-height:152px">
+          <img class="hero-landmark-bg" src="/assets/sg_landmark.jpg" alt="Singapore" />
+          <div class="hero-top">
+            <div>
+              <div class="hero-kicker">
+                <img src="/assets/sg_flag.jpg" alt="SG" />
+                <span data-i18n="sgBacked">SuperX AI · 新加坡资方领投</span>
+              </div>
+              <div class="hero-tvl-label" data-i18n="globalTVL">全网算力协议总入金 (USDT)</div>
+              <div class="hero-tvl num" id="ovTotalDeposit">$0.00</div>
+              <div class="hero-sub num">
+                <span data-i18n="activeCompute">全网有效在投算力</span>
+                <strong id="ovActivePrincipal">$0</strong>
+              </div>
+            </div>
+            <img class="hero-mascot" src="/assets/sheep_hero.jpg" alt="喜羊羊" />
+          </div>
+        </div>
+
+        <!-- 蝴蝶 2% 税 10 BNB 拉盘 + 协议 60% 黑洞销毁双飞轮 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <img src="/assets/icon_chart.jpg" alt="Burn" />
+              <span data-i18n="flywheelTitle">通缩双飞轮 · 60% 销毁 & 10 BNB 拉盘</span>
+            </div>
+            <span class="tag tag-gold" data-i18n="butterflyTag">2%税 · 10 BNB拉盘</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);font-weight:700">
+            <span data-i18n="buybackProg">10 BNB 自动拉盘沉淀进度</span>
+            <strong class="num text-gold" style="font-size:15px" id="ovBuybackText">8.42 / 10.00 BNB</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill-gold" id="ovBuybackBar" style="width: 84%"></div>
+          </div>
+          <div class="grid-2">
+            <div class="stat-tile">
+              <span data-i18n="protocolBurn">协议 60% 销毁</span>
+              <strong class="num" id="ovProtocolBurn">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="deadTotal">黑洞总销毁</span>
+              <strong class="num text-gold" id="ovDeadTotal">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 双核心板块快捷入口 -->
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="module-entry" data-go-tab="compute">
+            <div class="module-entry-head">
+              <img src="/assets/icon_mining.jpg" alt="Compute" />
+              <span class="tag tag-gold">300% CAP</span>
+            </div>
+            <h4 data-i18n="entryComputeTitle">算力 3 倍金本位</h4>
+            <p data-i18n="entryComputeDesc">200 U 起投 · 日化 1% 300天出局 · 4% 直推 USDT 秒到</p>
+          </div>
+          <div class="module-entry emerald" data-go-tab="lp">
+            <div class="module-entry-head">
+              <img src="/assets/icon_lp.jpg" alt="LP" />
+              <span class="tag tag-emerald">50% ROLLOVER</span>
+            </div>
+            <h4 data-i18n="entryLPTitle">零托管 LP 滚存</h4>
+            <p data-i18n="entryLPDesc">USDT 一键买币组 LP · 钱包自持 · 每日分 50% USDT</p>
+          </div>
+        </div>
+
+        <!-- 全站专属邀请链接（置顶于首页方便一键推广） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="inviteLinkTitle">全站专属邀请链接（算力 + LP 共用）</div>
+          </div>
+          <div class="input-wrap" style="margin-bottom:10px">
+            <input type="text" id="myInviteLink" readonly class="mono" style="font-size:14px;font-weight:700;color:var(--g8)" />
+            <button class="btn-emerald btn-inline" id="btnCopyInvite" style="min-height:38px;padding:6px 14px;font-size:14px" data-i18n="copy">复制</button>
+          </div>
+          <div class="info-strip" style="margin-top:0" id="myReferrerDisplay"></div>
+        </div>
+
+        <!-- 全网业绩龙虎榜 Top 3 实时风采 -->
+        <div class="card" id="ovLeaderboardCard">
+          <div class="card-header">
+            <div class="card-title">
+              <img src="/assets/podium_top3.jpg" alt="Honor" />
+              <span data-i18n="honorTop3">全网业绩龙虎榜 · TOP 3</span>
+            </div>
+            <button class="tag tag-gold" style="cursor:pointer" data-go-tab="network" data-i18n="viewAllRank">查看完整榜单 ›</button>
+          </div>
+          <div id="ovTop3List"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 算力 3 倍挖矿 ==================== -->
+      <section class="tab-panel" id="tab-compute">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <img src="/assets/icon_mining.jpg" alt="Compute" />
+              <span data-i18n="computeTitle">算力 3 倍出局仪表盘</span>
+            </div>
+            <span class="tag tag-emerald" id="cmpPromoBadge">推广已解锁</span>
+          </div>
+
+          <div class="gauge-box">
+            <img class="gauge-mascot" src="/assets/sheep_mining.jpg" alt="Mining" />
+            <svg class="gauge-svg" viewBox="0 0 220 124">
+              <defs>
+                <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#116445" />
+                  <stop offset="58%" stop-color="#e7b54a" />
+                  <stop offset="100%" stop-color="#f7d27a" />
+                </linearGradient>
+              </defs>
+              <path d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="#e7dfcf" stroke-width="15" stroke-linecap="round" />
+              <path id="gaugeArcPath" d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="url(#goldArc)" stroke-width="15" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" style="transition: stroke-dashoffset 0.6s ease" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-mult num" id="cmpGaugeMult">0.00x <small>/ 3.00x</small></div>
+              <div class="gauge-label" data-i18n="capProgress">静动合一 3 倍金本位出局进度</div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:16px">
+            <div class="stat-tile">
+              <span data-i18n="myActivePrincipal">有效在投本金</span>
+              <strong class="num" id="cmpPrincipal">$0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="myEarned">累计已产 (U)</span>
+              <strong class="num text-emerald" id="cmpEarned">$0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="myRemaining">剩余出局额度</span>
+              <strong class="num text-gold" id="cmpRemaining">$0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待领算力金本位收益（深祖母绿大卡 · 按秒实时跳动） -->
+        <div class="card card-emerald">
+          <div class="card-header">
+            <div class="card-title">
+              <img src="/assets/icon_coin.jpg" alt="Claim" />
+              <span data-i18n="claimableCompute">待领算力金本位收益</span>
+            </div>
+            <span class="live-pill"><span class="live-dot"></span>按秒产矿</span>
+          </div>
+          <div class="claim-hero-row">
+            <div>
+              <div class="claim-big-val num" id="cmpPendingUSDT">$0.0000</div>
+              <div class="claim-sub-line num">
+                ≈ <strong style="color:#fff" id="cmpPendingTokens">0</strong> 喜羊羊 <span data-i18n="realtimeQuote">(领取瞬间实时价折算)</span>
+              </div>
+              <div class="claim-sub-line num" id="cmpRateHint" style="color:#9bf2c6;font-size:12.5px;margin-top:3px">
+                实时产矿速率：+$0.0000 / 秒 · 0% 提现费
+              </div>
+            </div>
+            <button class="btn-gold btn-inline" id="btnClaimCompute" data-i18n="claimNow">一键领取</button>
+          </div>
+          <div class="grid-2">
+            <div class="stat-tile">
+              <span data-i18n="instantRefStat">4% 直推已秒到钱包 (USDT)</span>
+              <strong class="num text-gold" id="cmpInstantRef">$0.00</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="dynamicStat">累计静/动产出 (U)</span>
+              <strong class="num" id="cmpStaticDynamic">$0 / $0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 算力自由入金（极简干净，已移除推荐人输入框与 5 项拆分条） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span data-i18n="deployCompute">部署算力节点 (USDT 入场)</span>
+            </div>
+            <span class="tag tag-gold num" id="cmpMinDepTag">≥ 200 USDT</span>
+          </div>
+
+          <div class="amount-presets" id="depositPresets">
+            <button class="preset-btn num" data-amt="200">200 U</button>
+            <button class="preset-btn num" data-amt="500">500 U</button>
+            <button class="preset-btn num active" data-amt="1000">1,000 U</button>
+            <button class="preset-btn num" data-amt="5000">5,000 U</button>
+          </div>
+
+          <div class="input-wrap">
+            <input type="number" id="inputDepositUSDT" value="1000" min="200" step="10" placeholder="输入 ≥ 200 USDT" />
+            <span class="input-unit">USDT</span>
+          </div>
+
+          <div class="limit-banner" id="cmpLimitBanner"></div>
+
+          <button class="btn-emerald" id="btnDeposit" data-i18n="confirmDeposit">立即激活算力节点</button>
+        </div>
+
+        <!-- 独立订单明细（按秒线性实时释放 + 3x 出局） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="myOrdersTitle">我的独立算力订单（实时线性释放）</div>
+            <span class="tag tag-gold num" id="cmpOrderCount">0 单</span>
+          </div>
+          <div id="cmpOrderList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 非托管 LP 滚存分红 ==================== -->
+      <section class="tab-panel" id="tab-lp">
+        <div class="card card-emerald">
+          <div class="hero-top">
+            <div>
+              <div class="tag tag-emerald" style="display:inline-block;margin-bottom:10px" data-i18n="lpSelfCustody">
+                ✓ 零托管 · 钱包自持 · 薄饼随时可撤
+              </div>
+              <div class="hero-tvl-label" data-i18n="lpRolloverPool">当前 LP 滚存分红池 (USDT)</div>
+              <div class="hero-tvl num" id="lpPoolTotal">$0.00</div>
+              <div class="hero-sub num">
+                <span data-i18n="tonightPayout">今晚 00:00 发放 50%:</span>
+                <strong id="lpTonightPayout">$0.00</strong>
+              </div>
+            </div>
+            <img class="hero-mascot" src="/assets/sheep_lp.jpg" alt="LP" />
+          </div>
+
+          <div class="grid-3" style="margin-top:14px">
+            <div class="stat-tile">
+              <span data-i18n="lpCountdown">距 00:00 结算</span>
+              <strong class="num text-gold" id="lpCountdown">--:--:--</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="myEligibleLP">满 24h 有效 LP</span>
+              <strong class="num text-emerald" id="lpMyEligible">0 LP</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="myLPShare">个人有效占比</span>
+              <strong class="num" id="lpMyShare">0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待领 LP 滚存 USDT & 10% 无门槛直推 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <img src="/assets/icon_lp.jpg" alt="LP Claim" />
+              <span data-i18n="lpPendingTitle">待领 LP 分红 & 10% 直推 (USDT)</span>
+            </div>
+          </div>
+          <div class="claim-hero-row">
+            <div>
+              <div class="claim-big-val num" id="lpPendingUSDT">$0.00</div>
+              <div class="claim-sub-line num">
+                预计今晚可分: <strong class="text-gold" id="lpEstTonight">$0.00</strong> USDT (90%本人 / 10%直推)
+              </div>
+            </div>
+            <button class="btn-emerald btn-inline" id="btnClaimLP" data-i18n="claimUSDT">领 USDT</button>
+          </div>
+          <div class="grid-2">
+            <div class="stat-tile">
+              <span data-i18n="lpSelfTotal">累计 LP 持仓分红</span>
+              <strong class="num" id="lpTotalSelf">$0.00</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="lpRefTotal">累计 LP 10% 直推</span>
+              <strong class="num text-gold" id="lpTotalRef">$0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 站内 USDT 一键买币自动组 LP（直回用户钱包） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="lpOneClickTitle">USDT 一键买币组 LP（自动建池）</div>
+            <span class="tag tag-gold num" id="lpMinDepTag">≥ 200 USDT</span>
+          </div>
+
+          <div class="amount-presets" id="lpUsdtPresets">
+            <button class="preset-btn num" data-amt="200">200 U</button>
+            <button class="preset-btn num active" data-amt="500">500 U</button>
+            <button class="preset-btn num" data-amt="1000">1,000 U</button>
+            <button class="preset-btn num" data-amt="5000">5,000 U</button>
+          </div>
+
+          <div class="input-wrap">
+            <input type="number" id="inputLPUSDT" value="500" min="200" step="10" placeholder="输入 ≥ 200 USDT" />
+            <span class="input-unit">USDT</span>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:14px">
+            <div class="stat-tile">
+              <span data-i18n="lpZapBuyToken">50% 自动买喜羊羊</span>
+              <strong class="num text-gold" id="lpEstToken">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="lpZapBuyBNB">50% 自动换 BNB</span>
+              <strong class="num" id="lpEstBNB">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="lpZapEstLP">预计直发 LP</span>
+              <strong class="num text-emerald" id="lpEstMinted">0 LP</strong>
+            </div>
+          </div>
+
+          <div class="limit-banner" id="lpLimitBanner"></div>
+
+          <div class="grid-2" style="margin-top:4px">
+            <button class="btn-gold" id="btnAddLP" style="font-size:15px" data-i18n="btnAddLP">USDT 一键组 LP</button>
+            <button class="btn-outline" id="btnRemoveLP" data-i18n="btnRemoveLP">赎回</button>
+          </div>
+          <div class="info-strip" id="lpLotsInfo"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 荣耀龙虎榜 & 我的团队 ==================== -->
+      <section class="tab-panel" id="tab-network">
+        <div class="segment" id="netMainSegment">
+          <button class="active" data-sub="honor" data-i18n="segHonor">🏆 全网业绩龙虎榜</button>
+          <button data-sub="team" data-i18n="segTeam">👑 我的 V1~V6 团队</button>
+        </div>
+
+        <!-- 子面板 A：荣耀龙虎榜 -->
+        <div id="sub-honor">
+          <!-- 8% 入金荣耀冲榜奖池看板 + 倒计时 + 领奖规则说明 -->
+          <div class="rank-pool-card" id="rankPoolCard">
+            <div class="rank-pool-head">
+              <div class="rank-pool-kicker">🔥 入金 8% 荣耀冲榜奖池 (USDT)</div>
+              <button class="rank-rule-btn" id="btnRankRule">领奖规则 ⓘ</button>
+            </div>
+            <div class="rank-pool-body">
+              <div style="min-width:0">
+                <div class="rank-pool-amount num" id="rpTotalUSDT">$0.00</div>
+                <div class="rank-pool-sub num" id="rpDistributeText">本期瓜分 50%：<strong>$0.00</strong></div>
+              </div>
+              <div class="rank-countdown-box">
+                <span id="rpPeriodLabel">距每日开奖</span>
+                <strong class="num" id="rpCountdown">--:--:--</strong>
+              </div>
+            </div>
+            <div class="rank-pool-foot">
+              <span id="rpWinnerSummary">前 10 名梯度瓜分 · 冠军独享 30%</span>
+              <span class="num" id="rpQualifyText" style="color:var(--gold2)">上榜门槛 ≥ $2,000</span>
+            </div>
+          </div>
+
+          <div class="segment" id="lbTypeSegment" style="margin-bottom:12px">
+            <button class="active" data-lb="smallZone" data-i18n="lbSmallZone">小区业绩榜</button>
+            <button data-lb="todaySprint" id="btnLbSprint" data-i18n="lbToday">今日冲刺榜</button>
+            <button data-lb="lpGuardians" data-i18n="lbLP">LP 排行榜</button>
+          </div>
+
+          <!-- 深祖母绿鎏金阶梯领奖台 -->
+          <div class="honor-stage">
+            <div class="honor-stage-head">
+              <div class="honor-stage-title">
+                <span>🏆</span>
+                <span id="lbTitleText">全网小区有效业绩龙虎榜</span>
+              </div>
+              <button class="edit-card-btn" id="btnOpenProfileHonor" data-i18n="editCardBtn">✎ 编辑榜单名片</button>
+            </div>
+            <div class="podium-stage-grid" id="lbPodium"></div>
+          </div>
+
+          <!-- 第 4 名起清爽卡片列表 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span data-i18n="rankListTitle">荣耀冲榜实时排名</span>
+              </div>
+              <span class="tag tag-gold">LIVE TOP 50</span>
+            </div>
+
+            <div id="lbRows"></div>
+
+            <!-- 底部我的实时排名与冲榜差额 -->
+            <div class="my-rank-banner" id="lbMyBanner">
+              <span>我的当前排名: <strong class="num" id="lbMyRank">--</strong></span>
+              <span class="num text-gold" id="lbMyGap">距上一名: --</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子面板 B：我的团队与 V1~V6 等级 -->
+        <div id="sub-team" style="display:none">
+          <div class="card card-emerald">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <img id="teamMyAvatar" class="rank-avatar" style="width:58px;height:58px;border-width:2.5px" src="/assets/sheep_hero.jpg" alt="Avatar" />
+                <div>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <strong id="teamMyNickname" style="font-size:16px;color:#fff">喜羊羊节点</strong>
+                    <span class="lv-pill lv-1" id="teamLevelPill">V0</span>
+                  </div>
+                  <div style="font-size:26px;font-weight:900;color:var(--gold2);line-height:1.15;margin-top:2px" class="num" id="teamLevelName">V0</div>
+                  <div style="font-size:13px;color:#9bf2c6;font-weight:700;margin-top:2px" class="num" id="teamNextGap">距 V1 还差 $5,000</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+                <button class="btn-gold btn-inline" id="btnPoster" style="min-height:38px;padding:6px 12px;font-size:13.5px" data-i18n="makePoster">分享海报</button>
+                <button class="edit-card-btn" id="btnOpenProfileTeam" data-i18n="editCardBtn">✎ 编辑名片</button>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top:16px">
+              <div class="stat-tile">
+                <span data-i18n="smallZoneVol">小区有效业绩</span>
+                <strong class="num text-gold" id="teamSmallZone">$0</strong>
+              </div>
+              <div class="stat-tile">
+                <span data-i18n="bigZoneVol">最大区(剔除)</span>
+                <strong class="num" id="teamBigZone">$0</strong>
+              </div>
+              <div class="stat-tile">
+                <span data-i18n="directCount">直推人数</span>
+                <strong class="num" id="teamDirectCount">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- V1~V6 阶梯权益表 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" data-i18n="levelTableTitle">V1 ~ V6 极差与按档 2% 平分体系</div>
+              <span class="tag tag-gold">封顶 30%</span>
+            </div>
+            <div id="levelLadderList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 4 Tab 明亮奶油底 + 深绿胶囊导航栏 -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-tab="overview">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="navHome">总览</span>
+      </button>
+      <button class="nav-item" data-tab="compute">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+        <span data-i18n="navCompute">算力3x</span>
+      </button>
+      <button class="nav-item" data-tab="lp">
+        <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <span data-i18n="navLP">LP滚存</span>
+      </button>
+      <button class="nav-item" data-tab="network">
+        <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM4 6h3v3a3 3 0 0 1-3-3zM20 6h-3v3a3 3 0 0 0 3-3z"/></svg>
+        <span data-i18n="navHonor">龙虎榜</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 编辑榜单名片弹窗（自定义头像 + 改名字） -->
+  <div class="modal-mask" id="profileModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:12px">
+        <div class="card-title">编辑龙虎榜专属名片</div>
+        <button class="modal-close-btn" id="btnCloseProfile">✕</button>
+      </div>
+      <img id="profileAvatarPreview" class="profile-avatar-preview" src="/assets/sheep_hero.jpg" alt="预览头像" />
+      <div style="text-align:center;margin-bottom:10px">
+        <input type="file" id="inputAvatarFile" accept="image/png,image/jpeg,image/webp" style="display:none" />
+        <button class="btn-outline btn-inline" id="btnPickAvatar" style="min-height:40px;padding:6px 16px;font-size:14px">📷 从相册上传自定义头像</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);font-weight:700;text-align:center">或从喜羊羊全明星头像库一键挑选（共 10 款）：</div>
+      <div class="preset-avatars" id="presetAvatars">
+        <button type="button" class="preset-avatar-btn" data-src="/assets/sheep_hero.jpg"><img src="/assets/sheep_hero.jpg" alt="币安墨镜羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/avatar_headband.jpg"><img src="/assets/avatar_headband.jpg" alt="喜羊羊热血头带" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/avatar_crown_wink.jpg"><img src="/assets/avatar_crown_wink.jpg" alt="皇冠点赞羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/avatar_crown_wave.jpg"><img src="/assets/avatar_crown_wave.jpg" alt="皇冠招手羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/avatar_pixel.jpg"><img src="/assets/avatar_pixel.jpg" alt="像素墨镜羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/avatar_paper.jpg"><img src="/assets/avatar_paper.jpg" alt="剪纸微笑羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/avatar_cute.jpg"><img src="/assets/avatar_cute.jpg" alt="大眼趴姿羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/sheep_mining.jpg"><img src="/assets/sheep_mining.jpg" alt="采矿羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/sheep_lp.jpg"><img src="/assets/sheep_lp.jpg" alt="LP羊" /></button>
+        <button type="button" class="preset-avatar-btn" data-src="/assets/icon_coin.jpg"><img src="/assets/icon_coin.jpg" alt="金羊币" /></button>
+      </div>
+      <div class="input-wrap" style="margin-bottom:14px">
+        <input type="text" id="inputNickname" maxlength="16" placeholder="输入榜单昵称（最多 16 字）" style="font-size:16px" />
+        <span class="input-unit">昵称</span>
+      </div>
+      <button class="btn-emerald" id="btnSaveProfile">保存榜单名片</button>
+    </div>
+  </div>
+
+  <!-- 8% 荣耀冲榜奖池领奖规则弹窗 -->
+  <div class="modal-mask" id="rankRuleModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:8px">
+        <div class="card-title">🏆 入金 8% 荣耀冲榜奖池领奖规则</div>
+        <button class="modal-close-btn" id="btnCloseRankRule">✕</button>
+      </div>
+      <div class="info-strip" style="margin-top:0;margin-bottom:10px" id="rankRuleOverview"></div>
+      <div class="rule-tier-list" id="rankRuleTierList"></div>
+      <button class="btn-emerald" id="btnGoSprintNow">立即查看冲刺榜排名</button>
+    </div>
+  </div>
+
+  <!-- 专属邀请海报弹窗 -->
+  <div class="modal-mask" id="posterModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:10px">
+        <div class="card-title">SuperX AI · 喜羊羊 专属邀请海报</div>
+        <button class="modal-close-btn" id="btnClosePoster">✕</button>
+      </div>
+      <canvas id="posterCanvas" width="1080" height="1920" style="width:100%;max-height:66vh;object-fit:contain;border-radius:14px;border:1px solid var(--line)"></canvas>
+      <button class="btn-emerald" id="btnDownloadPoster" style="margin-top:12px">保存高清邀请海报</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/vendor/ethers.umd.min.js"></script>
+  <script src="/vendor/qr.js"></script>
+  <script src="/poster.js"></script>
+  <script src="/web3.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
